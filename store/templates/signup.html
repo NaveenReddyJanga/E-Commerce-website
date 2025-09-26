@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 shadow-sm rounded p-4 border">
+            <div class="text-center mb-3">
+                <img src="https://th.bing.com/th/id/Rd51d7c0fde6d96a31538a86cbd57f3c0?rik=%2fTJxRkU2V371QQ&riu=http%3a%2f%2ftechnologyend.com%2fwp-content%2fuploads%2f2015%2f11%2fwhy-shop-online.jpg&ehk=v1KiYT0i5U1ABCRueDSdLqnazh2BdlVD89Z4qXE0Kgs%3d&risl=&pid=ImgRaw"
+                     alt="signup" style="height: 120px;" class="rounded mb-2">
+                <hr>
+            </div>
+
+            <h3 class="text-center text-white py-2 mb-4 rounded-pill" 
+                style="background: linear-gradient(135deg, #00c6ff, #00796b);">
+                Create an Account
+            </h3>
+
+            <form action="/signup" method="POST">
+                {% csrf_token %}
+
+                {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+
+                <!-- First Name -->
+                <div class="form-group mb-3">
+                    <label>First Name</label>
+                    <input type="text" name="firstname" value="{{values.first_name}}" 
+                           class="form-control form-control-sm">
+                </div>
+
+                <!-- Last Name -->
+                <div class="form-group mb-3">
+                    <label>Last Name</label>
+                    <input type="text" name="lastname" value="{{values.last_name}}" 
+                           class="form-control form-control-sm">
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group mb-3">
+                    <label>Phone</label>
+                    <input type="text" name="phone" value="{{values.phone}}" 
+                           placeholder="9876543210" class="form-control form-control-sm">
+                </div>
+
+                <!-- Email -->
+                <div class="form-group mb-3">
+                    <label>Email</label>
+                    <input type="email" name="email" value="{{values.email}}" required
+                           placeholder="abc@gmail.com" class="form-control form-control-sm">
+                </div>
+
+                <!-- Password -->
+                <div class="form-group mb-3">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control form-control-sm">
+                </div>
+
+                <!-- Checkbox -->
+                <div class="form-check mb-3">
+                    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                </div>
+
+                <hr>
+                <!-- Submit button -->
+                <button type="submit" class="btn w-100 text-white fw-bold"
+                        style="background: linear-gradient(135deg, #00c6ff, #00796b);">
+                    Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

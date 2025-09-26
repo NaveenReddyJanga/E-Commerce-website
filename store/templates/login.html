@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <div class="p-3 m-3">
+        <div class="col-lg-5 rounded mx-auto border pt-4 shadow-lg" 
+             style="border-radius:20px; background:#f9f9f9;">
+            
+            <!-- Logo -->
+            <div class="text-center col">
+                <img
+                    src="https://th.bing.com/th/id/Rd51d7c0fde6d96a31538a86cbd57f3c0?rik=%2fTJxRkU2V371QQ&riu=http%3a%2f%2ftechnologyend.com%2fwp-content%2fuploads%2f2015%2f11%2fwhy-shop-online.jpg&ehk=v1KiYT0i5U1ABCRueDSdLqnazh2BdlVD89Z4qXE0Kgs%3d&risl=&pid=ImgRaw" 
+                    alt="Login Logo"
+                    class="rounded-circle shadow-sm" 
+                    style="height: 120px; object-fit:cover;">
+                <hr>
+            </div>
+
+            <!-- Title -->
+            <h3 class="rounded-pill text-white text-center py-2"
+                style="background: linear-gradient(135deg, #00c6ff, #00796b);">
+                Login
+            </h3>
+
+            <!-- Form -->
+            <form action="/login" method="POST" class="p-3">
+                {% csrf_token %}
+
+                {% if error %}
+                <div class="alert alert-danger shadow-sm" role="alert">
+                    {{error}}
+                </div>
+                {% endif %}
+
+                <!-- Email -->
+                <div class="form-group mb-3">
+                    <label for="">Email</label>
+                    <input required type="email" name="email" 
+                           value="{{values.email}}" 
+                           class="form-control form-control-sm shadow-sm" 
+                           placeholder="abc@gmail.com">
+                </div>
+
+                <!-- Password -->
+                <div class="form-group mb-3">
+                    <label for="">Password</label>
+                    <input type="password" 
+                           name="password" 
+                           class="form-control form-control-sm shadow-sm">
+                </div>
+
+                <!-- Remember me -->
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                    <label class="form-check-label" for="exampleCheck1">
+                        Remember me
+                    </label>
+                </div>
+
+                <hr>
+
+                <!-- Submit button -->
+                <button type="submit" 
+                        class="btn btn-block text-white shadow-sm"
+                        style="background:linear-gradient(135deg,#00c6ff,#00796b); border:none; border-radius:25px;">
+                    Login
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
